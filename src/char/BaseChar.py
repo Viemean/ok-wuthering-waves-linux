@@ -655,7 +655,7 @@ class BaseChar:
                         return False
                 else:
                     self.task.in_liberation = False
-                    self.logger.error('clicked liberation but no effect')
+                    self.logger.warning('clicked liberation but no effect')
                     return False
             else:
                 start = time.time()

@@ -13,6 +13,7 @@ from ok.util.git_updater import (
     is_git_repository,
     is_shallow_repository,
     pull_git_updates,
+    resolve_fetch_url,
     restart_with_uv,
 )
 
@@ -169,6 +170,24 @@ class TestGitUpdater(unittest.TestCase):
     def test_build_fetch_command_developer_repo_protects_depth(self, mock_shallow, mock_dev):
         cmd = build_fetch_command("https://example.com/repo.git", "main", depth=5)
         self.assertEqual(["git", "fetch", "https://example.com/repo.git", "main"], cmd)
+
+    @patch("ok.util.git_updater.get_git_root", return_value="/dummy/repo")
+    @patch("subprocess.check_output", return_value="git@github.com:Viemean/ok-wuthering-waves-linux.git\n")
+    def test_resolve_fetch_url_converts_scp_ssh_remote_to_https(self, mock_output, mock_root):
+        self.assertEqual(
+            "https://github.com/Viemean/ok-wuthering-waves-linux.git",
+            resolve_fetch_url("origin"),
+        )
+
+    def test_resolve_fetch_url_converts_ssh_scheme_to_https(self):
+        self.assertEqual(
+            "https://github.com/Viemean/ok-wuthering-waves-linux.git",
+            resolve_fetch_url("ssh://git@github.com:22/Viemean/ok-wuthering-waves-linux.git"),
+        )
+        self.assertEqual(
+            "https://github.com/Viemean/ok-wuthering-waves-linux.git",
+            resolve_fetch_url("https://github.com/Viemean/ok-wuthering-waves-linux.git"),
+        )
 
 
 if __name__ == "__main__":

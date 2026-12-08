@@ -95,12 +95,12 @@ class TestProtonPostMessage(unittest.TestCase):
     def test_send_key_trigger(self):
         self.interaction.send_key_down("`", activate=False)
         self.mock_agent.post_message.assert_called_with(
-            WM_KEYDOWN, VK_OEM_3, make_lparam(VK_OEM_3, is_up=False)
+            WM_KEYDOWN, VK_OEM_3, make_lparam(VK_OEM_3, is_up=False), hwnd=0
         )
 
         self.interaction.send_key_up("`")
         self.mock_agent.post_message.assert_called_with(
-            WM_KEYUP, VK_OEM_3, make_lparam(VK_OEM_3, is_up=True)
+            WM_KEYUP, VK_OEM_3, make_lparam(VK_OEM_3, is_up=True), hwnd=0
         )
 
     def test_mouse_xbutton_side_keys_trigger(self):
@@ -111,10 +111,10 @@ class TestProtonPostMessage(unittest.TestCase):
         expected_up_wparam = (XBUTTON1 << 16)
 
         self.mock_agent.post_message.assert_any_call(
-            WM_XBUTTONDOWN, expected_down_wparam, expected_lparam
+            WM_XBUTTONDOWN, expected_down_wparam, expected_lparam, hwnd=0
         )
         self.mock_agent.post_message.assert_any_call(
-            WM_XBUTTONUP, expected_up_wparam, expected_lparam
+            WM_XBUTTONUP, expected_up_wparam, expected_lparam, hwnd=0
         )
 
         # Click Mouse 5 (XBUTTON2)
@@ -124,10 +124,10 @@ class TestProtonPostMessage(unittest.TestCase):
         expected_up_wparam2 = (XBUTTON2 << 16)
 
         self.mock_agent.post_message.assert_any_call(
-            WM_XBUTTONDOWN, expected_down_wparam2, expected_lparam2
+            WM_XBUTTONDOWN, expected_down_wparam2, expected_lparam2, hwnd=0
         )
         self.mock_agent.post_message.assert_any_call(
-            WM_XBUTTONUP, expected_up_wparam2, expected_lparam2
+            WM_XBUTTONUP, expected_up_wparam2, expected_lparam2, hwnd=0
         )
 
 

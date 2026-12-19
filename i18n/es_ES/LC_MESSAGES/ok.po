@@ -2552,3 +2552,27 @@ msgstr "Canje de códigos: {results}"
 
 msgid "Redemption code dialog did not open"
 msgstr "No se abrió la ventana de canje de códigos"
+
+msgid "Nightmare Nest retry limit reached. Skipping this nest for this run."
+msgstr "Se alcanzó el límite de reintentos. Se omitirá este nido de pesadilla en esta ejecución."
+
+msgid "Alternate Substats"
+msgstr "Atributos secundarios alternativos"
+
+msgid "Optional second group. Either group must meet the same rules on its own."
+msgstr "Segundo grupo opcional. Se conserva si cualquiera de los grupos cumple por sí solo los mismos requisitos."
+
+msgid "The map opened instead of the challenge. Check the cultivation target."
+msgstr "Se abrió el mapa en lugar del desafío. Revisa el objetivo de desarrollo."
+
+msgid "Battle Pass page not detected. Skipping rewards."
+msgstr "No se detectó la página del pase de batalla. Se omitirá la recogida de recompensas."
+
+msgid "Daily tasks finished. Battle Pass rewards skipped because the page was not detected."
+msgstr "Tareas diarias finalizadas. Se omitieron las recompensas del pase de batalla porque no se detectó la página."
+
+msgid "Could not verify the Rechallenge button. Stopped."
+msgstr "No se pudo verificar el botón para volver a desafiar. Tarea detenida."
+
+msgid "Rechallenge did not finish loading. Stopped."
+msgstr "La carga del nuevo desafío tardó demasiado. Tarea detenida."

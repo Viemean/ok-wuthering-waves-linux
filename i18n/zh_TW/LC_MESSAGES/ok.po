@@ -2675,3 +2675,27 @@ msgstr "兌換結果：{results}"
 
 msgid "Redemption code dialog did not open"
 msgstr "兌換碼視窗未開啟"
+
+msgid "Nightmare Nest retry limit reached. Skipping this nest for this run."
+msgstr "夢魘巢穴重試次數已達上限，本次跳過該巢穴。"
+
+msgid "Alternate Substats"
+msgstr "備選有效詞條"
+
+msgid "Optional second group. Either group must meet the same rules on its own."
+msgstr "可選的第二組有效詞條。兩組分別判斷，任一組達標即可保留。"
+
+msgid "The map opened instead of the challenge. Check the cultivation target."
+msgstr "開啟了地圖，未進入挑戰。請檢查培養目標。"
+
+msgid "Battle Pass page not detected. Skipping rewards."
+msgstr "未辨識到先約電台頁面，跳過獎勵領取。"
+
+msgid "Daily tasks finished. Battle Pass rewards skipped because the page was not detected."
+msgstr "每日任務已結束。未辨識到先約電台頁面，已跳過獎勵領取。"
+
+msgid "Could not verify the Rechallenge button. Stopped."
+msgstr "未能確認「重新挑戰」按鈕，已停止。"
+
+msgid "Rechallenge did not finish loading. Stopped."
+msgstr "重新挑戰載入逾時，已停止。"

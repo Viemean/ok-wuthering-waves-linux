@@ -18,7 +18,8 @@ logger = Logger.get_logger(__name__)
 number_re = re.compile(r'(\d+)')
 stamina_re = re.compile(r'(\d+)/(\d+)')
 LOGIN_TEXTS = ["登录", re.compile('Log|点击连接|Click to Connect', re.IGNORECASE), '登入']
-CONNECT_TEXT = re.compile(r'點擊連線|點擊連接|点击连接|Click\s+to\s+Connect', re.IGNORECASE)
+# OCR auto_simplify can turn 連線 and 連接 into 联线 and 联接.
+CONNECT_TEXT = re.compile(r'點擊連線|點擊連接|点击连接|点击联[线接]|Click\s+to\s+Connect', re.IGNORECASE)
 LOGIN_CLICK_SETTLE_TIME = 4  # seconds; keep below AutoLoginTask trigger_interval (5) so triggers don't overlap
 RECHALLENGE_TEXT = re.compile(r'^\s*(?:重新挑战|重新挑戰|再次挑战|再次挑戰|Rechallenge)\s*$', re.IGNORECASE)
 f_white_color = {
@@ -1070,7 +1071,7 @@ class BaseWWTask(BaseTask):
             raise Exception(self.tr('unknown_lang {name}').format(name=name))
         self.click_relative(x, y, after_sleep=after_sleep, name=name)
 
-    def openF2Book(self, feature="gray_book_all_monsters"):
+    def openF2Book(self, feature="gray_book_all_monsters", *, select_tab=True):
         if hasattr(self, 'reset_to_false'):
             self.reset_to_false('opening book')
         self.ensure_main()
@@ -1092,7 +1093,8 @@ class BaseWWTask(BaseTask):
             self.log_error(self.tr("can't find gray_book_boss, make sure f2 is the hotkey for book"), notify=True)
             raise Exception(self.tr("can't find gray_book_boss, make sure f2 is the hotkey for book"))
         self.sleep(2)
-        self.click_box(gray_book_boss, after_sleep=1.5)
+        if select_tab:
+            self.click_box(gray_book_boss, after_sleep=1.5)
         return gray_book_boss
 
     def click_traval_button(self):

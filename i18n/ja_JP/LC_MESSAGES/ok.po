@@ -2549,3 +2549,27 @@ msgstr "交換結果：{results}"
 
 msgid "Redemption code dialog did not open"
 msgstr "交換コードの画面が開きませんでした"
+
+msgid "Nightmare Nest retry limit reached. Skipping this nest for this run."
+msgstr "悪夢の巣の再試行回数が上限に達しました。今回はこの巣をスキップします。"
+
+msgid "Alternate Substats"
+msgstr "代替サブステータス"
+
+msgid "Optional second group. Either group must meet the same rules on its own."
+msgstr "任意の第2グループです。どちらかのグループが単独で同じ条件を満たせば残します。"
+
+msgid "The map opened instead of the challenge. Check the cultivation target."
+msgstr "挑戦画面ではなくマップが開きました。育成目標を確認してください。"
+
+msgid "Battle Pass page not detected. Skipping rewards."
+msgstr "先駆ラジオの画面を確認できないため、報酬の受け取りをスキップします。"
+
+msgid "Daily tasks finished. Battle Pass rewards skipped because the page was not detected."
+msgstr "デイリー任務が終了しました。先駆ラジオの画面を確認できなかったため、報酬の受け取りをスキップしました。"
+
+msgid "Could not verify the Rechallenge button. Stopped."
+msgstr "再挑戦ボタンを確認できなかったため停止しました。"
+
+msgid "Rechallenge did not finish loading. Stopped."
+msgstr "再挑戦の読み込みが完了しなかったため停止しました。"

@@ -187,7 +187,6 @@ config = {
         ["src.task.DailyTask", "DailyTask"],
         # Listed only until the hard-coded codes expire.
         *([["src.task.RedeemCodeTask", "RedeemCodeTask"]] if codes_active() else []),
-        ["src.task.GalGameTask", "GalGameTask"],
         ["src.task.FarmEchoTask", "FarmEchoTask"],
         ["src.task.NightmareNestTask", "NightmareNestTask"],
         ["src.task.TacetTask", "TacetTask"],
@@ -200,8 +199,6 @@ config = {
         ["src.task.EnhanceEchoTask", "EnhanceEchoTask"],
         ["src.task.ChangeEchoTask", "ChangeEchoTask"],
         ["src.task.GardenTask", "GardenTask"],
-        # TODO: 限时活动于 2026-12-03 截止，2026-12-04 起可移除本任务及相关模块
-        ["src.task.RahaiBlocksTask", "RahaiBlocksTask"],
         # ["src.task.DiagnosisTask", "DiagnosisTask"],
     ], 'trigger_tasks': [
         ["src.task.AutoCombatTask", "AutoCombatTask"],

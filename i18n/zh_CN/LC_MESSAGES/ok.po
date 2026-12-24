@@ -2441,14 +2441,6 @@ msgstr "本任务支持简体中文和 16:9。请调整后重试。"
 msgid "Failed to return to the open world. Exit manually: {error}"
 msgstr "返回大世界失败，请手动退出：{error}"
 
-msgid "Rahai Blocks (Score Mode)"
-msgstr "拉海洛方块（积分模式）"
-
-msgid ""
-"Open the score board before starting. Keep the PC game in the foreground "
-"while the task plays."
-msgstr "启动前打开积分棋盘。运行时请将电脑端游戏保持在前台。"
-
 #: src/task/CultivationTask.py
 msgid "Echo Set Tacet Suppression"
 msgstr "声骸套装无音区"
@@ -2672,3 +2664,9 @@ msgstr "未能确认「重新挑战」按钮，已停止。"
 
 msgid "Rechallenge did not finish loading. Stopped."
 msgstr "重新挑战加载超时，已停止。"
+
+msgid "Claim Version Rewards"
+msgstr "领取版本奖励"
+
+msgid "Check event gifts and collect all mail attachments at the start of each run."
+msgstr "每次开始日常任务时，检查并领取签到等活动赠礼和全部邮件附件。"

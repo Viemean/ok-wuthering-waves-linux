@@ -133,8 +133,8 @@ config = {
         'hwnd_class': 'UnrealWindow',
         'audio_targets': ['ue4', 'client-win64', 'wuthering', 'wine64-preloader'],
         'interaction': 'PostMessage',
-        # [LINUX-PORT-CRITICAL] Vulkan Layer capture as default, X11_Direct as fallback on Linux
-        'capture_method': ['Vulkan', 'X11_Direct'],
+        # [LINUX-PORT-CRITICAL] Vulkan Layer capture as default; support PipeWire (Gamescope) and X11_Direct
+        'capture_method': ['Vulkan', 'PipeWire', 'X11_Direct'],
         'check_hdr': False,
         'force_no_hdr': False,
         'check_auto_hdr': True,

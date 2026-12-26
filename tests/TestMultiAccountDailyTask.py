@@ -3,9 +3,8 @@ from unittest.mock import Mock, patch
 
 import src.task.MultiAccountDailyTask as multi_account_module
 from ok.task.exceptions import WaitFailedException
-from src.task.BaseWWTask import BaseWWTask, LOGIN_TEXTS
+from src.task.BaseWWTask import BaseWWTask, CONTINUE_PROMPT_PATTERN, LOGIN_TEXTS
 from src.task.MultiAccountDailyTask import (
-    CONTINUE_PROMPT_PATTERN,
     MultiAccountDailyTask,
     account_pattern,
     normalize_account_name,

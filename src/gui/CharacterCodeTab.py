@@ -129,6 +129,26 @@ class TeamListDelegate(QStyledItemDelegate):
         painter.restore()
 
 
+def team_head_uri(class_name):
+    """Return a file URI for a character portrait if present."""
+    path = (Path("assets") / "char_heads" / f"{class_name}.png").resolve()
+    return QUrl.fromLocalFile(str(path)).toString() if path.is_file() else None
+
+
+def details_member_name(member):
+    """Return localized display name for a TeamDetails member entry."""
+    from src.char.TeamDetails import ROVER_FORM_TEXT, ROVER_FORMS
+    if member.get("char") == "Rover" and member.get("form") in ROVER_FORMS:
+        return translate_ui(ROVER_FORM_TEXT[member["form"]])
+    return translate_ui(get_english_char_name(member.get("char")))
+
+
+def details_card_text(details, notes_limit=None):
+    """Render TeamDetails metadata as rich HTML for Workshop/Endgame cards."""
+    from src.char.TeamDetails import card_html
+    return card_html(details, translate_ui, details_member_name, team_head_uri, notes_limit=notes_limit)
+
+
 def team_state_tooltip(state):
     if state == TEAM_CODE_MODE_IMPORT:
         return translate_ui("Imported code is in effect")

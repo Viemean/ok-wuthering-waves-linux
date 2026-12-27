@@ -59,7 +59,7 @@ from src.char.Youhu import Youhu
 from src.char.Yuanwu import Yuanwu
 from src.char.Zani import Zani
 from src.char.Zhezhi import Zhezhi
-from src.char.CustomCharLoader import load_team_char_class, normalize_team
+from src.char.CustomCharLoader import get_team_key, load_team_char_class, normalize_team
 
 _char_dict_raw = {
     Labels.char_anna: {'cls': Anna, 'char_type': CharType.SUB_DPS, 'ring_index': Elements.FIRE, 'buff_time': 16},
@@ -243,8 +243,14 @@ def apply_team_char_classes(task, chars):
         team = normalize_team(builtin_classes)
     except ValueError:
         return chars
+    team_key = get_team_key(team)
+    overrides = getattr(task, 'team_code_overrides', None)
+    folder = overrides.get(team_key) if isinstance(overrides, dict) else None
     for index, (char, builtin_cls) in enumerate(zip(chars, builtin_classes)):
-        desired_cls = load_team_char_class(builtin_cls, team)
+        if folder:
+            desired_cls = load_team_char_class(builtin_cls, team, folder)
+        else:
+            desired_cls = load_team_char_class(builtin_cls, team)
         if type(char) is desired_cls:
             continue
         replacement = desired_cls(

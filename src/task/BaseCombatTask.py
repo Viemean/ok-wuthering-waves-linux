@@ -12,6 +12,7 @@ from src.char import BaseChar
 from src.char.BaseChar import SwitchPriority, dot_color  # noqa
 from src.char.CharFactory import apply_team_char_classes, get_char_by_pos
 from src.combat.CombatCheck import CombatCheck
+from src.task.coco_endgame_mixin import CocoEndgameMixin, TeamChangedException  # noqa: F401
 from src.task.BaseWWTask import isolate_white_text_to_black, isolate_dim_text_to_black, binarize_for_matching
 
 logger = Logger.get_logger(__name__)
@@ -45,7 +46,7 @@ mismatched_names = {
 }
 
 
-class BaseCombatTask(CombatCheck):
+class BaseCombatTask(CocoEndgameMixin, CombatCheck):
     owns_switch_healer_config = False
     reset_on_pause = True
     """基础战斗任务类，封装了游戏"鸣潮"中角色自动化操作的通用逻辑。"""
@@ -495,6 +496,7 @@ class BaseCombatTask(CombatCheck):
         return self.force_abyss_combat(started_at=last_seen)
 
     def force_abyss_combat(self, started_at=None):
+        self._result_seen = False
         self._in_combat = True
         self._abyss_combat_active = True
         self._abyss_force_combat_until = (time.monotonic() if started_at is None else started_at) + 5

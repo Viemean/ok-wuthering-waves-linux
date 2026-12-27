@@ -1,10 +1,12 @@
 import ast
+import hashlib
 import importlib.util
 import inspect
 import json
 import re
 import shutil
 import tempfile
+import uuid
 import zipfile
 from pathlib import Path
 
@@ -20,6 +22,7 @@ TEAM_MANIFEST_FILE = "team.json"
 TEAM_CODE_MODE_IMPORT = "import"
 TEAM_CODE_MODE_BUILTIN = "builtin"
 TEAM_CODE_STATE_NONE = "none"
+TEAM_CODE_OVERRIDE_BUILTIN = "builtin"
 TEAM_IMPORT_SUFFIX = ".import.py"
 
 CHARACTER_DISPLAY_NAMES = {
@@ -69,6 +72,43 @@ def get_custom_team_folder(team, create=False):
     if create:
         folder.mkdir(parents=True, exist_ok=True)
     return folder
+
+
+def make_work_folder(parent, prefix):
+    """Create a temporary directory under parent inheriting parent permissions."""
+    parent = Path(parent)
+    while True:
+        folder = parent / f"{prefix}{uuid.uuid4().hex[:8]}"
+        try:
+            folder.mkdir()
+            return folder
+        except FileExistsError:
+            continue
+
+
+def read_folder_char_code(folder, team, char_cls):
+    """Return effective code for char_cls in folder, falling back to builtin."""
+    class_names = normalize_team(team)
+    path = Path(folder) / f"{char_cls.__name__}.py"
+    if path.is_file():
+        code = path.read_text(encoding="utf-8")
+        if code.replace("\r\n", "\n") != read_builtin_char_code(char_cls).replace("\r\n", "\n"):
+            return code
+    return read_builtin_char_code(char_cls)
+
+
+def team_runs_custom_code(team):
+    """Return True if any team member's active code differs from builtin."""
+    class_names = normalize_team(team)
+    try:
+        for class_name, char_cls in _team_char_classes(class_names).items():
+            current = read_team_char_code(class_names, char_cls).replace("\r\n", "\n")
+            if current != read_builtin_char_code(char_cls).replace("\r\n", "\n"):
+                return True
+        return False
+    except Exception as e:
+        logger.error(f"compare team code with built in failed for {class_names}: {e}")
+        return True
 
 
 def get_team_char_file(team, char_cls_or_name):
@@ -452,32 +492,40 @@ def clear_team_char_cache(team=None, char_cls_or_name=None):
     clear_builtin_code_cache()
 
 
-def load_team_char_class(char_cls, team):
+def load_team_char_class(char_cls, team, folder=None):
     class_names = normalize_team(team)
     if char_cls.__name__ not in class_names:
         return char_cls
-    path = get_custom_team_folder(class_names) / f"{char_cls.__name__}.py"
+    if folder == TEAM_CODE_OVERRIDE_BUILTIN:
+        return char_cls
+    base = Path(folder) if folder else get_custom_team_folder(class_names)
+    path = base / f"{char_cls.__name__}.py"
     if not path.exists():
         return char_cls
     try:
-        if path.read_text(encoding="utf-8") == read_builtin_char_code(char_cls):
+        if path.read_text(encoding="utf-8").replace("\r\n", "\n") == read_builtin_char_code(char_cls).replace("\r\n", "\n"):
             return char_cls
-        return _load_team_char_class_from_file(char_cls, class_names, path)
+        return _load_team_char_class_from_file(char_cls, class_names, path, from_override=bool(folder))
     except Exception as e:
         logger.error(f"load team character class failed for {char_cls.__name__}: {e}")
         clear_team_char_cache(class_names, char_cls)
         return char_cls
 
 
-def _load_team_char_class_from_file(char_cls, team, path):
+def _load_team_char_class_from_file(char_cls, team, path, from_override=False):
     team_key = get_team_key(team)
     cache_key = (team_key, char_cls.__name__)
+    module_name = f"ok_ww_team_{team_key}_{char_cls.__name__}"
+    if from_override:
+        folder = str(Path(path).parent.resolve())
+        cache_key = (team_key, char_cls.__name__, folder)
+        module_name += "_" + hashlib.md5(folder.encode("utf-8")).hexdigest()[:8]
     stat = path.stat()
     cached = _team_class_cache.get(cache_key)
     if cached and cached[0] == stat.st_mtime_ns and cached[1] == stat.st_size:
         return cached[2]
     custom_cls = _load_class_from_file(
-        char_cls, path, f"ok_ww_team_{team_key}_{char_cls.__name__}_{stat.st_mtime_ns}"
+        char_cls, path, f"{module_name}_{stat.st_mtime_ns}"
     )
     _team_class_cache[cache_key] = (stat.st_mtime_ns, stat.st_size, custom_cls)
     return custom_cls

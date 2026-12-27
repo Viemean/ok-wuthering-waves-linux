@@ -91,6 +91,7 @@ config = {
     'global_configs': [basic_config_option, key_config_option, char_config_option, monthly_card_config_option],
     'custom_tabs': [
         ["src.gui.CharacterCodeTab", "CharacterCodeTab"],
+        ["src.gui.EndgameTab", "EndgameTab"],
         ["src.gui.MultiAccountConfigTab", "MultiAccountConfigTab"],
     ],
     'ocr': {
@@ -199,6 +200,9 @@ config = {
         ["src.task.EnhanceEchoTask", "EnhanceEchoTask"],
         ["src.task.ChangeEchoTask", "ChangeEchoTask"],
         ["src.task.GardenTask", "GardenTask"],
+        ["src.task.TowerTask", "TowerTask"],
+        ["src.task.MatrixTask", "MatrixTask"],
+        ["src.task.WastesTask", "WastesTask"],
         # ["src.task.DiagnosisTask", "DiagnosisTask"],
     ], 'trigger_tasks': [
         ["src.task.AutoCombatTask", "AutoCombatTask"],

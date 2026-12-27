@@ -19,6 +19,7 @@ from ok.ui.qt.kit.inputs import ComboBox
 from ok.ui.qt.kit.labels import Label
 from ok.ui.qt.kit.switch import Switch
 from ok.ui.qt.kit.table import Table
+from src.gui.TargetEditor import account_types
 from ok.ui.qt.shell.run_bar import format_elapsed
 from ok.ui.qt.tasks.config_editors import config_editor
 from ok.ui.qt.tasks.config_form import ConfigContentMixin
@@ -83,7 +84,7 @@ class AccountConfigContent(ConfigContentMixin, QWidget):
         self.owner = owner
         self.viewLayout = QVBoxLayout(self)
         self._init_config_content(task, config, task.default_config,
-                                  task.config_description, task.config_type)
+                                  task.config_description, account_types(task.config_type, config))
 
     def _create_config_widget(self, key, value):
         return config_editor(self.config_type, self.config_description, self.config, key, value, self.task)

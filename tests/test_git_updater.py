@@ -42,9 +42,10 @@ class TestGitUpdater(unittest.TestCase):
     @patch("ok.util.git_updater.get_git_root", return_value="/dummy/repo")
     @patch("ok.util.git_updater.get_current_branch", return_value="linux-support")
     @patch("ok.util.git_updater.get_current_commit", return_value="commit_local")
+    @patch("ok.util.git_updater.get_default_upstream_url", return_value="https://example.com/repo.git")
     @patch("subprocess.check_call")
     @patch("subprocess.check_output")
-    def test_check_git_updates_already_up_to_date(self, mock_output, mock_call, mock_commit, mock_branch, mock_root):
+    def test_check_git_updates_already_up_to_date(self, mock_output, mock_call, mock_url, mock_commit, mock_branch, mock_root):
         mock_output.return_value = "commit_local\n"
         has_update, notes, info = check_git_updates()
         self.assertFalse(has_update)
@@ -54,9 +55,10 @@ class TestGitUpdater(unittest.TestCase):
     @patch("ok.util.git_updater.get_git_root", return_value="/dummy/repo")
     @patch("ok.util.git_updater.get_current_branch", return_value="linux-support")
     @patch("ok.util.git_updater.get_current_commit", return_value="commit_local")
+    @patch("ok.util.git_updater.get_default_upstream_url", return_value="https://example.com/repo.git")
     @patch("subprocess.check_call")
     @patch("subprocess.check_output")
-    def test_check_git_updates_has_new_commits(self, mock_output, mock_call, mock_commit, mock_branch, mock_root):
+    def test_check_git_updates_has_new_commits(self, mock_output, mock_call, mock_url, mock_commit, mock_branch, mock_root):
         def side_effect(cmd, **kwargs):
             if cmd[1] == "rev-parse":
                 return "commit_remote\n"
@@ -72,8 +74,9 @@ class TestGitUpdater(unittest.TestCase):
 
     @patch("ok.util.git_updater.get_git_root", return_value="/dummy/repo")
     @patch("ok.util.git_updater.get_current_branch", return_value="linux-support")
+    @patch("ok.util.git_updater.get_default_upstream_url", return_value="https://example.com/repo.git")
     @patch("ok.util.git_updater.subprocess.check_call")
-    def test_pull_git_updates_success(self, mock_call, mock_branch, mock_root):
+    def test_pull_git_updates_success(self, mock_call, mock_url, mock_branch, mock_root):
         with patch.dict("os.environ", {"OK_ALLOW_TEST_GIT_RESET": "1"}):
             success, msg = pull_git_updates()
         self.assertTrue(success)

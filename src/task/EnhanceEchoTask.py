@@ -8,7 +8,6 @@ import numpy as np
 
 from ok import FindFeature, Logger
 from ok.feature.Box import get_bounding_box
-from ok.util.file import clear_folder
 from src.scene.WWScene import WWScene
 from src.task.BaseWWTask import BaseWWTask
 
@@ -117,7 +116,6 @@ class EnhanceEchoTask(BaseWWTask, FindFeature):
     def run(self):
         self.info_set('成功声骸数量', 0)
         self.info_set('失败声骸数量', 0)
-        clear_folder('screenshots')
         slot = None
         to_top = False
         while True:

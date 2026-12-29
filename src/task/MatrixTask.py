@@ -69,7 +69,7 @@ from src.endgame.last_runs import save_last_run
 from src.endgame.matrix_run import (
     BOOSTS_TITLE_RE, FULL_LEVEL, LOW_CHOICES, LOW_TEMPLATE, MATRIX_TITLE_RE, OVERWRITE_RE, PAGE_BOOSTS, PAGE_BUFF,
     PAGE_DIALOG, PAGE_HUB, PAGE_LIST, PAGE_MAIN, PAGE_MATRIX, PAGE_OVERWRITE, PAGE_PERIODIC, PAGE_RESULT, PAGE_TEAM,
-    PAGE_WORLD, PORTRAIT_Y, RECHALLENGE_RE, RETRY_CARD, RETRY_COCO, RETRY_FLOOR, RETRY_LUCK, RETRY_SAME, Attempt,
+    PAGE_UNKNOWN, PAGE_WORLD, PORTRAIT_Y, RECHALLENGE_RE, RETRY_CARD, RETRY_COCO, RETRY_FLOOR, RETRY_LUCK, RETRY_SAME, Attempt,
     MatrixResult, Page, any_team_left, check_team_score, coco_of, coco_step,
     choose_team, fill_result, find_team_row, is_low, next_try, parse_current_score, parse_members, parse_overwrite,
     parse_page, parse_result, parse_sub, parse_team_info, parse_total_score, portrait_x, refund, resist_zh,
@@ -353,6 +353,7 @@ class MatrixTask(StartCheck, FallenWatch, WWOneTimeTask, BaseCombatTask):
         打完还没记的上一队(下一队编队页读到进度再记)、上一队结算页读到的现在打到第几只、这队选的增幅卡名。"""
         self.store = None
         self.season = None
+        self._entered_from_periodic = False
         self.fixed_lineups = []  # 同一个主C换上的标准队(matrix_run.compare_lineups 记的), 后面几队接着照它排
         self.enemy_text = ''
         self.start_progress = None
@@ -573,7 +574,17 @@ class MatrixTask(StartCheck, FallenWatch, WWOneTimeTask, BaseCombatTask):
         center = _join(self.ocr(*DIALOG_BOX, name='matrix_dialog'))
         bottom = _join(self.ocr(*BOTTOM_BOX, name='matrix_bottom')) if MATRIX_TITLE_RE.search(title) else ''
         page = parse_page(title, bottom, center)
-        logger.debug(f'matrix page {page} title={title!r} bottom={bottom!r}')
+        hub_text = ''
+        if page.kind == PAGE_UNKNOWN:
+            # S3+ 终焉矩阵入口页左上角不再固定写「险境强袭」, 改用右下「共鸣者强化」或右侧子模式识别 PAGE_HUB
+            hub_text = _join(self.ocr(*BOOST_ENTRY_BOX, name='matrix_hub_entry'))
+            if BOOST_ENTRY_TEXT.search(hub_text) or '敌方图鉴' in hub_text or '敵方圖鑑' in hub_text:
+                page = Page(PAGE_HUB)
+            else:
+                panel_text = _join(self.ocr(*HUB_PANEL_BOX, name='matrix_hub_panel'))
+                if '稳态协议' in panel_text and '奇点扩张' in panel_text:
+                    page = Page(PAGE_HUB)
+        logger.info(f'matrix page {page} title={title!r} bottom={bottom!r} hub={hub_text!r}')
         return page
 
     def wrong_sub(self, page):
@@ -639,6 +650,7 @@ class MatrixTask(StartCheck, FallenWatch, WWOneTimeTask, BaseCombatTask):
         if self.wait_page(lambda page: page.kind in matrix_pages, time_out=60) is None:
             self.capture('zone_not_loaded')
             raise RuntimeError('点了前往, 60 秒没进终焉矩阵')
+        self._entered_from_periodic = True
 
     def find_sub_go(self):
         """周期挑战页右边 稳态协议 / 奇点扩张 两块各有一个「前往」: 每个前往归给它上方最近的那个名字。"""
@@ -663,6 +675,7 @@ class MatrixTask(StartCheck, FallenWatch, WWOneTimeTask, BaseCombatTask):
             self.capture('unknown_hub')
             raise RuntimeError(f'险境强袭页没找到{MATRIX_LABELS[self.sub]}')
         self.click_box(card, after_sleep=2)
+        self._entered_from_periodic = False
 
     def enter_from_main(self):
         """矩阵主页 → 下一队的编队页。主页上怎么进还没实机看过: 只点右下明摆着是开始的按钮, 没有就停下。"""
@@ -843,6 +856,9 @@ class MatrixTask(StartCheck, FallenWatch, WWOneTimeTask, BaseCombatTask):
 
     def read_boosts_once(self):
         """这期还没读过共鸣者强化: 绕出去读一次(存进学习文件, 以后不再读), 再回编队页。"""
+        if self._entered_from_periodic:
+            self.log_info('经 F2 周期挑战进入终焉矩阵, 跳过退出查找「共鸣者强化」')
+            return
         boosts = None
         try:
             boosts = self.read_boosts()

@@ -428,6 +428,7 @@ class BaseCombatTask(CocoEndgameMixin, CombatCheck):
         self.scene.reset_abyss_start()
         self._abyss_force_combat_until = 0
         self._abyss_combat_active = False
+        self._result_seen = False
         self._abyss_timer_checked_at = 0
         self._abyss_timer_value = None
         return super().do_reset_to_false()
@@ -1095,6 +1096,7 @@ class BaseCombatTask(CocoEndgameMixin, CombatCheck):
 
     def combat_end(self):
         """战斗结束时调用的清理方法。"""
+        self._result_seen = False
         current_char = self.get_current_char(raise_exception=False)
         if current_char:
             current_char.on_combat_end(self.chars)

@@ -6,7 +6,9 @@ from src.task.quest_handover import QuestHandover
 def player_idle(executor):
     """Only inspect input activity while the tracked game window has focus."""
     if sys.platform != 'win32':
-        return True
+        # [LINUX-PORT-CRITICAL] Use evdev / X11 idle tracking on Linux
+        from src.task.linux_idle import linux_player_idle
+        return linux_player_idle(executor)
     import win32api
 
     window = executor.device_manager.hwnd_window

@@ -37,6 +37,7 @@ class TestEnhanceEchoScreenshots(unittest.TestCase):
 
     def test_no_level_zero_echo_keeps_screenshot_history(self):
         self.task.find_echo_enhance = Mock(return_value=True)
+        self.task.find_start_slot = Mock(return_value=0)
         self.task.select_0_level_echo = Mock(return_value=False)
 
         self.task.run()

@@ -150,7 +150,7 @@ config = {
     },
     'supported_resolution': {
         'ratio': '16:9',
-        'resize_to': [(2560, 1440), (1920, 1080), (1600, 900), (1280, 720)],
+        'resize_to': [(3840, 2160), (2560, 1440), (1920, 1080), (1600, 900), (1280, 720)],
         'min_size': (1280, 720)
     },
     'links': {
@@ -186,6 +186,7 @@ config = {
     'version': version,
     'onetime_tasks': [  # tasks to execute
         ["src.task.DailyTask", "DailyTask"],
+        ["src.task.SquareUpTask", "SquareUpTask"],
         ["src.task.MainQuestTask", "MainQuestTask"],
         # Listed only until the hard-coded codes expire.
         *([["src.task.RedeemCodeTask", "RedeemCodeTask"]] if codes_active() else []),
